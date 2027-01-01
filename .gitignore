@@ -1,0 +1,12 @@
+
+!.env.example
+*.key
+*.pem
+.astro/
+.dev.vars*
+.env*
+.wrangler/
+dist/
+node_modules/
+private/
+wrangler.json
