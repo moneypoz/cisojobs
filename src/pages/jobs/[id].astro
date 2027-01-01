@@ -1,0 +1,30 @@
+---
+import Board from '../../layouts/Board.astro'
+import {jobs,plain,pay,schema} from '../../lib/feed.mjs'
+export function getStaticPaths(){return jobs.map(j=>({params:{id:j.id},props:{j}}))}
+const {j}=Astro.props
+---
+<Board title={plain(j.title)+' at '+plain(j.name)} description={plain(j.role)} posting={schema(j)}>
+ <article class="detail">
+  <a href="/" class="back">Back to all jobs</a>
+  <div class="flex">
+   <div class="company">{j.logo && <span class="mark logo"><img src={j.logo} alt=""/></span>}<div>{plain(j.name)}<small>{plain(j.industry)}</small></div></div>
+   <a class="apply" href={j.url.replaceAll('&amp;','&')} rel="noopener noreferrer">Apply on employer site</a>
+  </div>
+  <h1>{plain(j.title)}</h1>
+  <div class="facts"><span>{plain(j.city)} · {plain(j.mode)}</span><span>{pay(j)}</span><span>{j.date?'Posted':'First seen'} {j.date||j.firstSeen} · Verified {j.verified}</span></div>
+  <div class="columns">
+   <div>
+    <section class="reporting"><h2>Reports to</h2><strong>{plain(j.report)}</strong><span class="managerName">{plain(j.managerName)}</span><p>{plain(j.reportNote)}</p></section>
+    <section><h2>The role</h2><p>{plain(j.role)}</p><p>{plain(j.note)}</p></section>
+    <section><h2>Security leadership history</h2>
+    {j.history?.rows?.length ? <table class="history"><thead><tr>{['Executive','Title','Started','Departed','Tenure','Next position'].map(c=><th>{c}</th>)}</tr></thead>
+    <tbody>{j.history.rows.map(row=><tr>{row.slice(0,6).map(cell=><td>{plain(cell)||'Unknown'}</td>)}</tr>)}</tbody></table> : <><p>{plain(j.leader)}</p><p>{plain(j.past)}</p></>}
+    </section>
+    <section class="sources"><h2>Public sources</h2>{Object.entries(j.links||{}).map(([k,v])=><a href={plain(v)}>{plain(k)}</a>)}</section>
+   </div>
+   <aside><section><h2>Organization</h2><b>{plain(j.size)}</b><small>{plain(j.metric)}</small><p>{plain(j.spend)}</p></section>
+   <section><h2>Position details</h2><p>{plain(j.req)}</p><p>{plain(j.contact)}</p></section></aside>
+  </div>
+ </article>
+</Board>

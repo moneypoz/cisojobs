@@ -1,0 +1,9 @@
+{
+  "name":"cisojobs",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=24.14.0"},
+  "scripts":{"dev":"astro dev","build":"astro build","test":"node test.mjs && node --check public/app.js && node --check public/alerts.js && node --check deploy.mjs","verify":"npm test && npm run build && node verify.mjs","deploy":"node deploy.mjs"},
+  "dependencies":{"astro":"7.5.8"},
+  "devDependencies":{"wrangler":"4.177.0"}
+}

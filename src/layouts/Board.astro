@@ -1,0 +1,25 @@
+---
+import '../board.css'
+import feed from '../../public/feed.json'
+const {title,description,posting}=Astro.props
+const canonical=new URL(Astro.url.pathname,Astro.site)
+---
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <meta name="description" content={description} />
+ <link rel="canonical" href={canonical}/>
+ <link rel="icon" href="/favicon.svg" />
+ <title>{title} | CISO.jobs</title>
+ {posting && <script type="application/ld+json" is:inline set:html={JSON.stringify(posting).replaceAll('<','\\u003c')} />}
+</head>
+<body>
+<header><nav><a class="brand" href="/#jobs"><svg viewBox="0 0 36 36" fill="#008471"><path d="M0 30 12 6h8L8 30zm11 0L23 6h8L19 30z"/><path fill="#142939" d="m22 30 7-14 6 14z"/></svg>CISO<span>.jobs</span></a><a id="all" href="/#jobs">All jobs</a><a id="saved" href="/#saved">Saved</a><a class="alerts" href="/#alerts">Get job alerts</a></nav></header>
+<main id="page" aria-live="polite"><slot /></main>
+<footer><span>© {new Date().getFullYear()} CISO.jobs</span><span><span id="updated">Updated {feed.updated}</span> · Availability may change</span></footer>
+<script is:inline src="/alerts.js"></script>
+<script is:inline src="/app.js"></script>
+</body>
+</html>

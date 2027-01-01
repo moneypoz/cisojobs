@@ -1,0 +1,16 @@
+---
+import Board from '../layouts/Board.astro'
+import {jobs,plain,pay} from '../lib/feed.mjs'
+---
+<Board title="Security leadership jobs" description="Find CISO, deputy CISO and executive security openings. Compare salaries, reporting lines and security leadership history.">
+ <div class="intro flex"><h1>Security leadership jobs</h1><b>{jobs.length} positions</b></div>
+ <div class="labels grid"><span>Position &amp; company</span><span>Location</span><span>Base salary</span><span>Posted / seen</span></div>
+ {jobs.map(j=><div class="grid row">
+   <div class="item">
+    {j.logo && <span class="mark logo"><img src={j.logo} alt="" /></span>}
+    <div><a href={'/jobs/'+j.id+'/'}>{plain(j.title)}</a><small>{plain(j.name)}</small></div>
+   </div>
+   <div class="place">{plain(j.city)}<small>{plain(j.mode)}</small></div>
+   <div class="pay">{pay(j)}</div><div class="posted">{j.date||j.firstSeen}</div>
+ </div>)}
+</Board>
