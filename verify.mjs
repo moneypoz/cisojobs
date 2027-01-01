@@ -16,3 +16,10 @@ for(const j of jobs){
  for(const [k,v] of Object.entries(j))if(typeof v==='string'&&k!=='url'&&k!=='logo')assert(!/[<>"]/.test(v),j.id+' '+k)
 }
 console.log('Verified',jobs.length,'Astro job pages, links and sitemap')
+for (const slug of ['about','faq','privacy','terms']) {
+ const path='/'+slug+'/'
+ const page=read(slug+'/index.html')
+ assert(index.includes('href="'+path+'"') && map.includes('https://ciso.jobs'+path))
+ assert(page.includes('aria-current="page"') && page.includes('<h1>'))
+ assert(!page.includes('src="/app.js"'), 'Board script would replace static content')
+}

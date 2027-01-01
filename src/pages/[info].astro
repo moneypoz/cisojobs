@@ -1,0 +1,24 @@
+---
+import Board from '../layouts/Board.astro'
+import {pages} from '../lib/info.mjs'
+export function getStaticPaths() {
+  return pages.map(page => ({params: {info: page.slug}, props: {page}}))
+}
+const {page} = Astro.props
+---
+<Board title={page.title} description={page.intro} info={page.slug}>
+  <article class="guide">
+    <a class="back" href="/#jobs">← All jobs</a>
+    <h1>{page.title}</h1>
+    {['privacy','terms'].includes(page.slug) && <small>Effective January 1, 2027</small>}
+    <p class="lead">{page.intro}</p>
+    {page.sections.map(([title, body]) => (
+      <section>
+        <h2>{title}</h2>
+        <p>{body}</p>
+        {page.slug === 'privacy' && title === 'Hosting and security' &&
+          <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy ↗</a>}
+      </section>
+    ))}
+  </article>
+</Board>

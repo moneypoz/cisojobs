@@ -33,7 +33,7 @@ async function alerts(view,token){
  <label class="check"><input type="checkbox" name="deadlines">Remind me within 72 hours of confirmed deadlines for saved jobs</label>
  <small id="countSaved"></small>
  <label class="check"><input type="checkbox" name="sync">Use this browser’s current saved jobs for reminders</label>
- <p>Private alerts only. No candidate profile or recruiter sharing. Manage or unsubscribe from each alert.</p>
+ <p>Private alerts only. No candidate profile or recruiter sharing. Manage or unsubscribe from each alert. <a href="/privacy/" class="privacy-link">Privacy policy</a></p>
  <button>${confirm?'Confirm subscription':token?'Save preferences':'Email me a confirmation link'}</button>
  <p role="status"></p></form></article>`
  const f=document.getElementById('prefs')

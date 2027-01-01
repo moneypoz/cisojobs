@@ -210,3 +210,25 @@ nav>a.alerts{font-size:13px}
 
 :focus-visible{outline:3px solid #147974;outline-offset:4px}
 .detail{overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);padding-top:18px;align-items:center}
+.footer-links,.footer-meta{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px}
+.footer-links{order:1;font-size:14px;color:#284050}
+.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+.footer-links a:hover,.footer-links a[aria-current],.guide a,.privacy-link{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+.footer-meta{gap:5px 14px}
+.footer-meta span+span{padding-left:14px;border-left:1px solid #ccd7da}
+.guide{max-width:680px;margin:10px auto 72px}
+.guide small{display:block;margin-top:12px}
+.guide .lead{font-size:19px;line-height:1.55;margin:20px 0 36px}
+.guide h2{font-size:25px;margin-bottom:10px;line-height:1.2}
+.guide p{margin-bottom:10px}
+.guide .back{text-decoration:none}
+.guide .back:hover{text-decoration:underline}
+@media(max-width:680px){
+ footer{flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:28px;padding-top:10px}
+ .footer-links{order:0;gap:0 20px}
+ .footer-meta{font-size:12px}
+ .guide{margin:0 auto 46px}
+ .guide .lead{font-size:17px;margin-bottom:28px}
+}
